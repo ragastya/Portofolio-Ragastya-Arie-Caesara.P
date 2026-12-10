@@ -58,7 +58,7 @@ const PORTFOLIO_DATA = {
 
         // Isi path foto profil asli Anda (misal: 'assets/profile.jpg').
         // Jika dikosongkan (''), avatar vektor inisial (RA) akan ditampilkan.
-        avatarUrl: 'assets/profile/profile.Jpg',
+         avatarUrl: 'assets/profile/profile.JPG'
 
         // Set ke `false` saat website sudah di-deploy ke publik agar pengunjung
         // tidak melihat tombol "Ganti Foto". Set `true` jika ingin tes preview foto di browser.
