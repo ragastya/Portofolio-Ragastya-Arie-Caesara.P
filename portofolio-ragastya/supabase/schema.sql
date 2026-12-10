@@ -151,6 +151,13 @@ create policy "events admin all" on public.events for all to authenticated using
 drop policy if exists "messages admin all"     on public.messages;
 create policy "messages admin all" on public.messages for all to authenticated using (public.is_admin()) with check (public.is_admin());
 
+-- Hak akses tabel (tetap disaring oleh Row Level Security di atas)
+grant usage on schema public to anon, authenticated;
+grant select on public.site_content to anon, authenticated;
+grant select on public.admins to authenticated;
+grant select, insert, update, delete on public.site_content, public.content_history, public.sessions, public.events, public.messages to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 -- ---------------------------------------------------------------------
 -- 5. FUNGSI TRACKING (dipanggil dari web publik oleh pengunjung anonim)
 --    security definer = berjalan dengan hak penuh, tapi HANYA melakukan
