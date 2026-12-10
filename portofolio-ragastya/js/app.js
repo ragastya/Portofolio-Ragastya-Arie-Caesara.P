@@ -139,6 +139,10 @@
         const uploadControls = document.getElementById('photo-upload-controls');
 
         if (profile.avatarUrl && profile.avatarUrl.trim() !== '') {
+            photoPreview.onerror = () => {
+                photoPreview.classList.add('hidden');
+                defaultAvatar.classList.remove('hidden');
+            };
             photoPreview.src = profile.avatarUrl;
             photoPreview.classList.remove('hidden');
             defaultAvatar.classList.add('hidden');
