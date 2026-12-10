@@ -1,0 +1,200 @@
+/* =========================================================
+   CUSTOM STYLES & ANIMATIONS — ragastya.dev
+   ========================================================= */
+
+/* Base dark theme & smooth scrollbar */
+body {
+    background-color: #0B1120;
+    color: #F8FAFC;
+    overflow-x: hidden;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0B1120;
+}
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* Glassmorphic Bento Card with Cursor Spotlight */
+.spotlight-card {
+    position: relative;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(51, 65, 85, 0.65);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease-out;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+}
+
+.spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        450px circle at var(--mouse-x) var(--mouse-y),
+        rgba(16, 185, 129, 0.14),
+        rgba(6, 182, 212, 0.06) 40%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.spotlight-card:hover::before {
+    opacity: 1;
+}
+
+.spotlight-card:hover {
+    border-color: rgba(16, 185, 129, 0.45);
+    box-shadow: 0 12px 32px -12px rgba(16, 185, 129, 0.18);
+}
+
+.spotlight-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* 3D Tilt Container */
+.tilt-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Rotating Emerald-to-Cyan Profile Ring */
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.profile-ring-spin {
+    animation: spin-slow 8s linear infinite;
+}
+.animations-paused .profile-ring-spin,
+.animations-paused .marquee-track,
+.animations-paused .float-badge {
+    animation-play-state: paused !important;
+}
+
+/* Floating Mini Badges */
+@keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-7px); }
+}
+.float-badge {
+    animation: floatY 4s ease-in-out infinite;
+}
+.float-badge-delay {
+    animation-delay: 2s;
+}
+
+/* Typewriter Cursor Blink */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+.typewriter-cursor {
+    animation: blink 0.9s infinite;
+}
+
+/* Infinite Smooth Marquee */
+@keyframes marquee-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.marquee-wrapper {
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 28s linear infinite;
+}
+.marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Skill Bar Fill */
+.skill-bar-fill {
+    width: 0%;
+    transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Modal & Filter Fade-in */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+.animate-card {
+    animation: fadeInScale 0.32s ease forwards;
+}
+
+/* Floating Hover Peek Window */
+#hover-peek-window {
+    position: fixed;
+    z-index: 60;
+    width: 310px;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: left, top, opacity, transform;
+}
+#hover-peek-window.peek-visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+}
+
+/* Fingerprint Scanline Animation */
+@keyframes scanBeam {
+    0%, 100% { top: 8%; opacity: 0.9; }
+    50% { top: 86%; opacity: 1; }
+}
+.scan-beam {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #10B981;
+    box-shadow: 0 0 10px 2px rgba(16, 185, 129, 0.85);
+    animation: scanBeam 1.1s ease-in-out infinite;
+}
+
+/* Respect OS Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+    .profile-ring-spin,
+    .marquee-track,
+    .float-badge {
+        animation: none !important;
+    }
+}
+
