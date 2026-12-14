@@ -30,4 +30,3 @@ window.PORTO_CONFIG.supabaseUrl = (window.PORTO_CONFIG.supabaseUrl || '')
 window.PORTO_CONFIG.isConfigured = Boolean(
     window.PORTO_CONFIG.supabaseUrl && window.PORTO_CONFIG.supabaseAnonKey
 );
-
