@@ -180,6 +180,14 @@ begin
     end;
     if v_sid is null or v_vid is null then return; end if;
 
+    -- Anti-flood: maksimal 30 sesi baru per visitor_id per jam
+    if not exists (select 1 from public.sessions where id = v_sid) and (
+        select count(*) from public.sessions
+         where visitor_id = v_vid and started_at > now() - interval '1 hour'
+    ) >= 30 then
+        return;
+    end if;
+
     insert into public.sessions (
         id, visitor_id, is_returning, landing_path, referrer, referrer_domain,
         utm_source, utm_medium, utm_campaign, country, country_code, region, city,
